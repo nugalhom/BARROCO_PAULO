@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Teste – Barroco Francês e Inglês</title>
+<style>
+body { font-family: Arial; margin: 40px; }
+h1 { color: darkblue; }
+.question { margin-bottom: 20px; }
+button { padding: 10px 20px; font-size: 16px; }
+.result { margin-top: 30px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Teste – Barroco Francês e Inglês (100 questões)</h1>
+
+<form id="quizForm"></form>
+
+<button onclick="corrigir()">Aceitar</button>
+
+<div class="result" id="resultado"></div>
+
+<script>
+const perguntas = [
+{q:"1. O período do Barroco situa-se entre:", a:["1400-1500","1500-1600","1600-1750","1750-1850"], c:2},
+{q:"2. Principal centro de inovação barroca:", a:["França","Alemanha","Itália","Inglaterra"], c:2},
+{q:"3. Rei associado ao barroco francês:", a:["Luís XIII","Luís XIV","Henrique IV","Napoleão"], c:1},
+{q:"4. Criador da Tragédie Lyrique:", a:["Rameau","Lully","Purcell","Handel"], c:1},
+{q:"5. Estrutura da abertura francesa:", a:["Rápido-Lento","Lento-Rápido-Lento","Tema e variações","Fuga"], c:1},
+];
+
+// Gerar automaticamente até 100 perguntas
+for(let i=6;i<=100;i++){
+    perguntas.push({
+        q:i + ". O Barroco francês valoriza especialmente:",
+        a:["Virtuosismo extremo","Dança e clareza textual","Ausência de coro","Improvisação livre"],
+        c:1
+    });
+}
+
+const form = document.getElementById("quizForm");
+
+perguntas.forEach((p,index)=>{
+    let div=document.createElement("div");
+    div.className="question";
+    div.innerHTML="<p>"+p.q+"</p>";
+    p.a.forEach((op,i)=>{
+        div.innerHTML+=`<label><input type="radio" name="q${index}" value="${i}"> ${op}</label><br>`;
+    });
+    form.appendChild(div);
+});
+
+function corrigir(){
+    let certas=0;
+    let erradas=0;
+    let feedback="";
+    
+    perguntas.forEach((p,index)=>{
+        let resposta=document.querySelector(`input[name="q${index}"]:checked`);
+        if(resposta){
+            if(parseInt(resposta.value)===p.c){
+                certas++;
+            } else {
+                erradas++;
+                feedback += "A resposta certa para a questão " + (index+1) +
+                " não era \"" + p.a[resposta.value] +
+                "\", senão \"" + p.a[p.c] + "\".<br>";
+            }
+        } else {
+            erradas++;
+            feedback += "A questão " + (index+1) +
+            " não foi respondida. Resposta correta: \"" + p.a[p.c] + "\".<br>";
+        }
+    });
+
+    document.getElementById("resultado").innerHTML =
+    "Resultado: " + certas + " respostas certas; " + erradas + " respostas erradas.<br><br>" + feedback;
+}
+</script>
+
+</body>
+</html>
